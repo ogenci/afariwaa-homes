@@ -58,7 +58,7 @@ function Reveal({
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
 }) {
   const { ref, inView } = useReveal();
   const Comp = As as any;
