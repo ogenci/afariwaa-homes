@@ -77,19 +77,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Afariwaa Royal Homes — Luxury Residences in Ghana" },
+      {
+        name: "description",
+        content:
+          "Afariwaa Royal Homes designs and builds heirloom-quality residences across Greater Accra — from intimate 2-bedrooms to flagship 5-bedroom estates.",
+      },
+      { name: "author", content: "Afariwaa Royal Homes" },
+      { property: "og:title", content: "Afariwaa Royal Homes — Luxury Residences in Ghana" },
+      {
+        property: "og:description",
+        content: "Heirloom-quality homes for generations to come. Built in Ghana since 1998.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap",
       },
     ],
   }),
