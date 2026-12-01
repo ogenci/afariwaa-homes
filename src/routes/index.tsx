@@ -25,13 +25,13 @@ import { useReveal, useCountUp } from "@/hooks/use-reveal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Afariwaa Royal Homes — Luxury Residences in Ghana" },
+      { title: "Afariwaa Royal Homes - Luxury Residences in Ghana" },
       {
         name: "description",
         content:
           "Heirloom-quality 2 to 5 bedroom homes across Greater Accra. Designed for the way Ghanaian families live, built for the generations who'll inherit them.",
       },
-      { property: "og:title", content: "Afariwaa Royal Homes — Luxury Residences in Ghana" },
+      { property: "og:title", content: "Afariwaa Royal Homes - Luxury Residences in Ghana" },
       {
         property: "og:description",
         content:
@@ -58,18 +58,17 @@ function Reveal({
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: keyof React.JSX.IntrinsicElements;
+  as?: "div" | "section" | "article" | "span" | "header" | "footer" | "p";
 }) {
   const { ref, inView } = useReveal();
-  const Comp = As as any;
   return (
-    <Comp
-      ref={ref}
+    <As
+      ref={ref as React.Ref<never>}
       className={`reveal ${inView ? "in" : ""} ${className}`}
-      style={{ ["--reveal-delay" as any]: `${delay}ms` } as CSSProperties}
+      style={{ ["--reveal-delay" as string]: `${delay}ms` } as CSSProperties}
     >
       {children}
-    </Comp>
+    </As>
   );
 }
 
@@ -79,7 +78,7 @@ function SplitWords({ text, className = "" }: { text: string; className?: string
     <span ref={ref} className={`${inView ? "in" : ""} ${className}`}>
       {text.split(" ").map((w, i) => (
         <span key={i} className="word mr-[0.22em] last:mr-0">
-          <span style={{ ["--word-delay" as any]: `${i * 70}ms` } as CSSProperties}>{w}</span>
+          <span style={{ ["--word-delay" as string]: `${i * 70}ms` } as CSSProperties}>{w}</span>
         </span>
       ))}
     </span>
@@ -119,15 +118,12 @@ function Nav() {
             className={`font-display text-[22px] leading-none tracking-tight ${
               scrolled ? "text-[var(--ink)]" : "text-white"
             }`}
-            style={{ fontVariationSettings: '"opsz" 144, "SOFT" 60' }}
+            style={{ fontVariationSettings: '"wght" 300' }}
           >
             Afariwaa
           </span>
           <span
-            className={`font-serif-italic text-[15px] italic ${
-              scrolled ? "text-[var(--clay)]" : "text-[var(--brass)]"
-            }`}
-            style={{ fontFamily: "var(--font-serif-italic)" }}
+            className={`text-[15px] ${scrolled ? "text-[var(--clay)]" : "text-[var(--brass)]"}`}
           >
             Royal Homes
           </span>
@@ -169,7 +165,10 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="relative h-[100svh] min-h-[720px] w-full overflow-hidden bg-[var(--ink)]">
+    <section
+      id="top"
+      className="relative h-[100svh] min-h-[720px] w-full overflow-hidden bg-[var(--ink)]"
+    >
       {/* Video bg */}
       <video
         autoPlay
@@ -196,38 +195,23 @@ function Hero() {
         Est. 1998 · Accra, Ghana
       </div>
       <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 rotate-90 origin-right text-[10px] uppercase tracking-[0.5em] text-white/60 lg:block">
-        Volume 01 — Residences
+        Volume 01 - Residences
       </div>
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-24 lg:px-10 lg:pb-32">
         <div className="max-w-5xl">
-          <Reveal delay={150}>
-            <span className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-white/80">
-              <span className="h-px w-10 bg-[var(--brass)]" />
-              Royal Homes · A Ghanaian House of Building
-            </span>
-          </Reveal>
           <h1
-            className="mt-7 font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.96] tracking-[-0.02em] text-white"
-            style={{ fontVariationSettings: '"opsz" 144, "SOFT" 80, "wght" 360' }}
+            className="mt-7 font-display text-[clamp(2rem,5vw,4rem)] leading-[0.96] tracking-[-0.02em] text-white"
+            style={{ fontVariationSettings: '"wght" 300' }}
           >
-            <SplitWords text="Homes built for the" />
+            <SplitWords text="Homes Built For The" />
             <br />
-            <span
-              className="italic text-[var(--brass)]"
-              style={{ fontFamily: "var(--font-serif-italic)", fontWeight: 400 }}
-            >
-              <SplitWords text="generations to come." />
+            <span className="text-[var(--brass)]">
+              <SplitWords text="Generations To Come." />
             </span>
           </h1>
           <Reveal delay={500}>
-            <p className="mt-8 max-w-xl text-[15px] leading-relaxed text-white/80">
-              Twenty‑seven years of crafting heirloom residences across Greater Accra — designed
-              for the way Ghanaian families actually live, and built to be inherited.
-            </p>
-          </Reveal>
-          <Reveal delay={650}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#collection"
@@ -245,12 +229,6 @@ function Hero() {
             </div>
           </Reveal>
         </div>
-      </div>
-
-      {/* Scroll cue */}
-      <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-center">
-        <div className="cue mx-auto h-10 w-px bg-white/50" />
-        <div className="mt-3 text-[10px] uppercase tracking-[0.4em] text-white/60">Scroll</div>
       </div>
     </section>
   );
@@ -299,31 +277,35 @@ function Manifesto() {
         <div className="lg:col-span-4">
           <Reveal>
             <Eyebrow>The House</Eyebrow>
-            <p className="mt-6 font-serif-italic text-[22px] italic leading-snug text-[var(--ink)]/70" style={{ fontFamily: "var(--font-serif-italic)" }}>
-              "A home is the longest object a family ever owns."
-            </p>
           </Reveal>
         </div>
         <div className="lg:col-span-8">
           <h2
-            className="font-display text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.05] tracking-[-0.02em] text-[var(--ink)]"
-            style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+            className="font-display text-[clamp(2rem,5vw,4rem)] leading-[1.05] tracking-[-0.02em] text-[var(--ink)]"
+            style={{ fontVariationSettings: '"wght" 300' }}
           >
-            <SplitWords text="We don't build houses to be sold." />{" "}
-            <span
-              className="italic text-[var(--clay)]"
-              style={{ fontFamily: "var(--font-serif-italic)" }}
-            >
-              We build them to be lived in,
-            </span>{" "}
-            <SplitWords text="passed on, and remembered." />
+            <SplitWords text="We Don't Build Houses To Be Sold." />{" "}
+            <span className="text-[var(--clay)]">We Build Them To Be Lived In,</span>{" "}
+            <SplitWords text="Passed On, And Remembered." />
           </h2>
           <Reveal delay={400}>
             <div className="mt-16 grid gap-10 sm:grid-cols-3">
               {[
-                { n: "01", t: "Craftsmanship", d: "Hand-laid stone, tropical hardwoods, and details that age into the wall." },
-                { n: "02", t: "Community", d: "Walkable estates, shared greens, and neighbours who become family." },
-                { n: "03", t: "Heritage", d: "Built to outlive the mortgage — and the generation that signed it." },
+                {
+                  n: "01",
+                  t: "Craftsmanship",
+                  d: "Hand-laid stone, tropical hardwoods, and details that age into the wall.",
+                },
+                {
+                  n: "02",
+                  t: "Community",
+                  d: "Walkable estates, shared greens, and neighbours who become family.",
+                },
+                {
+                  n: "03",
+                  t: "Heritage",
+                  d: "Built to outlive the mortgage - and the generation that signed it.",
+                },
               ].map((p) => (
                 <div key={p.n} className="border-t border-border pt-6">
                   <div className="font-display text-[14px] text-[var(--brass)]">{p.n}</div>
@@ -405,22 +387,16 @@ function Collection() {
             </Reveal>
             <Reveal delay={120}>
               <h2
-                className="mt-5 font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] tracking-[-0.02em]"
-                style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+                className="mt-5 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.02] tracking-[-0.02em]"
+                style={{ fontVariationSettings: '"wght" 300' }}
               >
-                Six homes.{" "}
-                <span
-                  className="italic text-[var(--clay)]"
-                  style={{ fontFamily: "var(--font-serif-italic)" }}
-                >
-                  One philosophy.
-                </span>
+                Six Homes. <span className="text-[var(--clay)]">One Philosophy.</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={200}>
             <p className="max-w-sm text-[14px] leading-relaxed text-[var(--ink)]/65">
-              Every floorplan begins with a real Ghanaian family's morning — and ends with the
+              Every floorplan begins with a real Ghanaian family's morning - and ends with the
               veranda where they'll grow old.
             </p>
           </Reveal>
@@ -433,7 +409,7 @@ function Collection() {
                 <div className="media relative aspect-[4/5] overflow-hidden bg-[var(--ink)]/5">
                   <img
                     src={h.img}
-                    alt={`${h.name} — ${h.type}`}
+                    alt={`${h.name} - ${h.type}`}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
@@ -445,7 +421,7 @@ function Collection() {
                     <div>
                       <div
                         className="font-display text-[26px] leading-none tracking-tight"
-                        style={{ fontVariationSettings: '"opsz" 144, "SOFT" 80' }}
+                        style={{ fontVariationSettings: '"wght" 300' }}
                       >
                         {h.name}
                       </div>
@@ -462,7 +438,7 @@ function Collection() {
                   </span>
                   <span
                     className="font-display text-[20px] tracking-tight text-[var(--brass)]"
-                    style={{ fontVariationSettings: '"opsz" 144, "wght" 500' }}
+                    style={{ fontVariationSettings: '"wght" 300' }}
                   >
                     {h.price}
                   </span>
@@ -483,7 +459,7 @@ function Estate() {
     <section id="estate" className="relative overflow-hidden py-28 lg:py-40">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:px-10">
         <Reveal className="lg:col-span-7">
-          <div className="media relative aspect-[4/5] overflow-hidden lg:aspect-[3/4]">
+          <div className="media relative aspect-[4/3] overflow-hidden lg:aspect-[1/1]">
             <img
               src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80"
               alt="Afariwaa Estate, East Legon Hills"
@@ -492,8 +468,8 @@ function Estate() {
             />
           </div>
           <div className="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.28em] text-[var(--ink)]/55">
-            <span>Fig. 01 — East Legon Hills, Phase IV</span>
-            <span>2025 — 2027</span>
+            <span>Fig. 01 - East Legon Hills, Phase IV</span>
+            <span>2025 - 2027</span>
           </div>
         </Reveal>
         <div className="lg:col-span-5 lg:pt-10">
@@ -502,24 +478,19 @@ function Estate() {
           </Reveal>
           <Reveal delay={120}>
             <h3
-              className="mt-6 font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.04] tracking-[-0.02em]"
-              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+              className="mt-6 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.04] tracking-[-0.02em]"
+              style={{ fontVariationSettings: '"wght" 300' }}
             >
-              The Aseda Gardens —{" "}
-              <span
-                className="italic text-[var(--clay)]"
-                style={{ fontFamily: "var(--font-serif-italic)" }}
-              >
-                a quiet quarter of Accra,
-              </span>{" "}
-              held for those who arrive early.
+              The Aseda Gardens -{" "}
+              <span className="text-[var(--clay)]">A Quiet Quarter Of Accra,</span> Held For Those
+              Who Arrive Early.
             </h3>
           </Reveal>
           <Reveal delay={250}>
             <p className="mt-8 text-[15px] leading-relaxed text-[var(--ink)]/70">
-              Forty-eight residences across nineteen tropical acres. Walkable to schools,
-              twelve minutes from Kotoka. Solar-ready, fibre-laid, and gated behind a single
-              hand-finished portico.
+              Forty-eight residences across nineteen tropical acres. Walkable to schools, twelve
+              minutes from Kotoka. Solar-ready, fibre-laid, and gated behind a single hand-finished
+              portico.
             </p>
           </Reveal>
           <Reveal delay={350}>
@@ -538,7 +509,7 @@ function Estate() {
                   </dt>
                   <dd
                     className="mt-2 font-display text-[18px] tracking-tight text-[var(--ink)]"
-                    style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                    style={{ fontVariationSettings: '"wght" 300' }}
                   >
                     {v}
                   </dd>
@@ -563,14 +534,24 @@ function Estate() {
 
 /* ------------------------- stats ------------------------- */
 
-function Stat({ end, suffix = "", label, sub }: { end: number; suffix?: string; label: string; sub?: string }) {
+function Stat({
+  end,
+  suffix = "",
+  label,
+  sub,
+}: {
+  end: number;
+  suffix?: string;
+  label: string;
+  sub?: string;
+}) {
   const { ref, inView } = useReveal();
   const v = useCountUp(end, inView);
   return (
     <div ref={ref} className="border-l border-border pl-8">
       <div
         className="font-display text-[clamp(3rem,5vw,5rem)] leading-none tracking-[-0.03em] text-[var(--brass)]"
-        style={{ fontVariationSettings: '"opsz" 144, "wght" 380' }}
+        style={{ fontVariationSettings: '"wght" 300' }}
       >
         {v.toLocaleString()}
         {suffix}
@@ -590,16 +571,11 @@ function Stats() {
         </Reveal>
         <Reveal delay={120}>
           <h3
-            className="mt-5 max-w-3xl font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.02em] text-[var(--ivory)]"
-            style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+            className="mt-5 max-w-3xl font-display text-[clamp(2rem,5vw,4rem)] leading-[1.1] tracking-[-0.02em] text-[var(--ivory)]"
+            style={{ fontVariationSettings: '"wght" 300' }}
           >
-            Twenty-seven years of being chosen{" "}
-            <span
-              className="italic text-[var(--brass)]"
-              style={{ fontFamily: "var(--font-serif-italic)" }}
-            >
-              by Ghana's most discerning families.
-            </span>
+            Twenty-Seven Years Of Being Chosen{" "}
+            <span className="text-[var(--brass)]">By Ghana's Most Discerning Families.</span>
           </h3>
         </Reveal>
         <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -617,11 +593,27 @@ function Stats() {
 
 function Process() {
   const steps = [
-    { t: "Discover", d: "An hour with our atelier — your family, your land, your decade ahead.", k: "01" },
-    { t: "Visit", d: "Walk a completed home. Sit on the veranda. Listen to how it sounds.", k: "02" },
-    { t: "Customize", d: "Refine finishes, kitchens, room counts. Built around your rituals.", k: "03" },
-    { t: "Finance", d: "Pre-approval with our six bank partners — diaspora-friendly.", k: "04" },
-    { t: "Move in", d: "Keys, a five-year structural warranty, and a neighbour bearing jollof.", k: "05" },
+    {
+      t: "Discover",
+      d: "An hour with our atelier - your family, your land, your decade ahead.",
+      k: "01",
+    },
+    {
+      t: "Visit",
+      d: "Walk a completed home. Sit on the veranda. Listen to how it sounds.",
+      k: "02",
+    },
+    {
+      t: "Customize",
+      d: "Refine finishes, kitchens, room counts. Built around your rituals.",
+      k: "03",
+    },
+    { t: "Finance", d: "Pre-approval with our six bank partners - diaspora-friendly.", k: "04" },
+    {
+      t: "Move in",
+      d: "Keys, a five-year structural warranty, and a neighbour bearing jollof.",
+      k: "05",
+    },
   ];
   return (
     <section id="process" className="mx-auto max-w-[1400px] px-6 py-28 lg:px-10 lg:py-40">
@@ -632,22 +624,16 @@ function Process() {
           </Reveal>
           <Reveal delay={120}>
             <h3
-              className="mt-5 font-display text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.05] tracking-[-0.02em]"
-              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+              className="mt-5 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.05] tracking-[-0.02em]"
+              style={{ fontVariationSettings: '"wght" 300' }}
             >
-              Five quiet steps,{" "}
-              <span
-                className="italic text-[var(--clay)]"
-                style={{ fontFamily: "var(--font-serif-italic)" }}
-              >
-                no surprises.
-              </span>
+              Five Quiet Steps, <span className="text-[var(--clay)]">No Surprises.</span>
             </h3>
           </Reveal>
           <Reveal delay={250}>
             <p className="mt-6 text-[14px] leading-relaxed text-[var(--ink)]/65">
-              A process built in 1998 and refined over twelve hundred families. We move at the
-              pace of the most important decision your household will make this decade.
+              A process built in 1998 and refined over twelve hundred families. We move at the pace
+              of the most important decision your household will make this decade.
             </p>
           </Reveal>
         </div>
@@ -664,7 +650,7 @@ function Process() {
                 <div className="border-b border-border pb-6">
                   <div
                     className="font-display text-[26px] tracking-tight text-[var(--ink)]"
-                    style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                    style={{ fontVariationSettings: '"wght" 300' }}
                   >
                     {s.t}
                   </div>
@@ -685,11 +671,19 @@ function Process() {
 
 function Amenities() {
   const items = [
-    { i: ShieldCheck, t: "24/7 gated security", d: "Manned perimeters, biometric access at every estate." },
+    {
+      i: ShieldCheck,
+      t: "24/7 gated security",
+      d: "Manned perimeters, biometric access at every estate.",
+    },
     { i: Sun, t: "Solar-ready roofs", d: "Pre-wired inverter bays. Off-grid the day you move in." },
     { i: Wifi, t: "Fibre to every home", d: "Symmetric 1Gbps laid before the lawn." },
     { i: Users, t: "Clubhouse & pool", d: "Children's pool, gym, library, weekend market." },
-    { i: GraduationCap, t: "Schools nearby", d: "Lincoln, Galaxy, Ghana International — minutes away." },
+    {
+      i: GraduationCap,
+      t: "Schools nearby",
+      d: "Lincoln, Galaxy, Ghana International - minutes away.",
+    },
     { i: Wrench, t: "Lifetime maintenance", d: "Our crew, your speed-dial. Forever." },
   ];
   return (
@@ -702,16 +696,11 @@ function Amenities() {
             </Reveal>
             <Reveal delay={120}>
               <h3
-                className="mt-5 max-w-2xl font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] tracking-[-0.02em]"
-                style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+                className="mt-5 max-w-2xl font-display text-[clamp(2rem,5vw,4rem)] leading-[1.05] tracking-[-0.02em]"
+                style={{ fontVariationSettings: '"wght" 300' }}
               >
-                The home is one room.{" "}
-                <span
-                  className="italic text-[var(--clay)]"
-                  style={{ fontFamily: "var(--font-serif-italic)" }}
-                >
-                  The neighbourhood is the rest.
-                </span>
+                The Home Is One Room.{" "}
+                <span className="text-[var(--clay)]">The Neighbourhood Is The Rest.</span>
               </h3>
             </Reveal>
           </div>
@@ -731,7 +720,7 @@ function Amenities() {
                 </div>
                 <div
                   className="mt-3 max-w-md font-display text-[28px] leading-tight text-white"
-                  style={{ fontVariationSettings: '"opsz" 144, "wght" 380' }}
+                  style={{ fontVariationSettings: '"wght" 300' }}
                 >
                   Saturdays here look like the holidays you used to plan.
                 </div>
@@ -745,7 +734,7 @@ function Amenities() {
                 <div>
                   <div
                     className="font-display text-[20px] tracking-tight text-[var(--ink)]"
-                    style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                    style={{ fontVariationSettings: '"wght" 300' }}
                   >
                     {it.t}
                   </div>
@@ -770,7 +759,7 @@ const testimonials = [
     img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
   },
   {
-    q: "Three years in, the walls have settled into their colour. The house feels older than the mortgage — in the best way.",
+    q: "Three years in, the walls have settled into their colour. The house feels older than the mortgage - in the best way.",
     n: "Kwame Asante",
     r: "Owner · The Akua Royale",
     img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
@@ -800,8 +789,7 @@ function Testimonials() {
           <Quote className="h-10 w-10 text-[var(--brass)]" strokeWidth={1} />
           <blockquote
             key={t.q}
-            className="mt-6 font-serif-italic text-[clamp(1.6rem,3.2vw,2.6rem)] italic leading-[1.2] tracking-[-0.01em] text-[var(--ink)] animate-[fade-in_0.7s_ease-out]"
-            style={{ fontFamily: "var(--font-serif-italic)" }}
+            className="mt-6 text-[clamp(1.6rem,3.2vw,2.6rem)] leading-[1.2] tracking-[-0.01em] text-[var(--ink)] animate-[fade-in_0.7s_ease-out]"
           >
             "{t.q}"
           </blockquote>
@@ -815,7 +803,7 @@ function Testimonials() {
             <div>
               <div
                 className="font-display text-[18px] text-[var(--ink)]"
-                style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                style={{ fontVariationSettings: '"wght" 300' }}
               >
                 {t.n}
               </div>
@@ -846,7 +834,7 @@ function Testimonials() {
             </div>
             <div
               className="mt-5 font-display text-[42px] leading-none tracking-tight text-[var(--ink)]"
-              style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+              style={{ fontVariationSettings: '"wght" 300' }}
             >
               4.96 / 5
             </div>
@@ -888,7 +876,7 @@ function Press() {
               <span
                 key={p}
                 className="font-display text-[18px] tracking-[-0.01em] text-[var(--ink)]/55"
-                style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                style={{ fontVariationSettings: '"wght" 300' }}
               >
                 {p}
               </span>
@@ -913,17 +901,11 @@ function Financing() {
           </Reveal>
           <Reveal delay={120}>
             <h3
-              className="mt-5 font-display text-[clamp(2rem,3.8vw,3rem)] leading-[1.06] tracking-[-0.02em]"
-              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+              className="mt-5 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.06] tracking-[-0.02em]"
+              style={{ fontVariationSettings: '"wght" 300' }}
             >
-              Pre-approved mortgages with{" "}
-              <span
-                className="italic text-[var(--clay)]"
-                style={{ fontFamily: "var(--font-serif-italic)" }}
-              >
-                six of Ghana's most trusted
-              </span>{" "}
-              banks.
+              Pre-Approved Mortgages With{" "}
+              <span className="text-[var(--clay)]">Six Of Ghana's Most Trusted</span> Banks.
             </h3>
           </Reveal>
           <Reveal delay={250}>
@@ -950,7 +932,7 @@ function Financing() {
               >
                 <span
                   className="text-center font-display text-[18px] tracking-tight text-[var(--ink)]/70"
-                  style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                  style={{ fontVariationSettings: '"wght" 300' }}
                 >
                   {b}
                 </span>
@@ -983,16 +965,10 @@ function Locations() {
             </Reveal>
             <Reveal delay={120}>
               <h3
-                className="mt-5 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.06] tracking-[-0.02em] text-[var(--ivory)]"
-                style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+                className="mt-5 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.06] tracking-[-0.02em] text-[var(--ivory)]"
+                style={{ fontVariationSettings: '"wght" 300' }}
               >
-                Five quiet corners of{" "}
-                <span
-                  className="italic text-[var(--brass)]"
-                  style={{ fontFamily: "var(--font-serif-italic)" }}
-                >
-                  Greater Accra.
-                </span>
+                Five Quiet Corners Of <span className="text-[var(--brass)]">Greater Accra.</span>
               </h3>
             </Reveal>
           </div>
@@ -1032,7 +1008,7 @@ function Locations() {
                   <div className="border-t border-white/15 pt-4">
                     <div
                       className="font-display text-[18px] tracking-tight text-[var(--ivory)]"
-                      style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                      style={{ fontVariationSettings: '"wght" 300' }}
                     >
                       {s.n}
                     </div>
@@ -1068,11 +1044,11 @@ const faqs = [
   },
   {
     q: "Are the title deeds clean?",
-    a: "Every Afariwaa estate is built on land with registered Land Title Certificates — fully searched at the Lands Commission. We provide indemnity on title.",
+    a: "Every Afariwaa estate is built on land with registered Land Title Certificates - fully searched at the Lands Commission. We provide indemnity on title.",
   },
   {
     q: "How much customization is allowed?",
-    a: "Substantial. Kitchen layouts, finish palettes, en-suite configurations, and roofline are all up for conversation — anything that preserves the structural envelope.",
+    a: "Substantial. Kitchen layouts, finish palettes, en-suite configurations, and roofline are all up for conversation - anything that preserves the structural envelope.",
   },
   {
     q: "What happens after handover?",
@@ -1091,21 +1067,15 @@ function FAQ() {
           </Reveal>
           <Reveal delay={120}>
             <h3
-              className="mt-5 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.06] tracking-[-0.02em]"
-              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+              className="mt-5 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.06] tracking-[-0.02em]"
+              style={{ fontVariationSettings: '"wght" 300' }}
             >
-              The questions{" "}
-              <span
-                className="italic text-[var(--clay)]"
-                style={{ fontFamily: "var(--font-serif-italic)" }}
-              >
-                everyone asks.
-              </span>
+              The Questions <span className="text-[var(--clay)]">Everyone Asks.</span>
             </h3>
           </Reveal>
           <Reveal delay={250}>
             <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-[var(--ink)]/65">
-              And a quiet number we don't get asked enough — the answers are the same either way.
+              And a quiet number we don't get asked enough - the answers are the same either way.
             </p>
           </Reveal>
         </div>
@@ -1121,7 +1091,7 @@ function FAQ() {
                   >
                     <span
                       className="font-display text-[clamp(1.1rem,1.6vw,1.4rem)] tracking-tight text-[var(--ink)]"
-                      style={{ fontVariationSettings: '"opsz" 144, "wght" 420' }}
+                      style={{ fontVariationSettings: '"wght" 300' }}
                     >
                       {f.q}
                     </span>
@@ -1166,22 +1136,19 @@ function FinalCTA() {
               <Eyebrow>Book a Private Viewing</Eyebrow>
             </Reveal>
             <h3
-              className="mt-6 font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] tracking-[-0.02em] text-[var(--ink)]"
-              style={{ fontVariationSettings: '"opsz" 144, "SOFT" 70, "wght" 380' }}
+              className="mt-6 font-display text-[clamp(2rem,5vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[var(--ink)]"
+              style={{ fontVariationSettings: '"wght" 300' }}
             >
-              <SplitWords text="Come and walk a home" />
+              <SplitWords text="Come And Walk A Home" />
               <br />
-              <span
-                className="italic text-[var(--clay)]"
-                style={{ fontFamily: "var(--font-serif-italic)" }}
-              >
-                <SplitWords text="before you buy one." />
+              <span className="text-[var(--clay)]">
+                <SplitWords text="Before You Buy One." />
               </span>
             </h3>
             <Reveal delay={400}>
               <p className="mt-8 max-w-md text-[15px] leading-relaxed text-[var(--ink)]/70">
-                Saturday viewings are private and unhurried. Bring your partner, your parents,
-                your shoes off. We'll pour something cold.
+                Saturday viewings are private and unhurried. Bring your partner, your parents, your
+                shoes off. We'll pour something cold.
               </p>
             </Reveal>
             <Reveal delay={500}>
@@ -1189,11 +1156,15 @@ function FinalCTA() {
                 <a href="tel:+233302000000" className="flex items-center gap-3 story-link w-fit">
                   <Phone className="h-4 w-4 text-[var(--clay)]" /> +233 (0) 302 000 000
                 </a>
-                <a href="mailto:hello@afariwaa.com" className="flex items-center gap-3 story-link w-fit">
+                <a
+                  href="mailto:hello@afariwaa.com"
+                  className="flex items-center gap-3 story-link w-fit"
+                >
                   <Mail className="h-4 w-4 text-[var(--clay)]" /> hello@afariwaa.com
                 </a>
                 <div className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 text-[var(--clay)]" /> No. 4 Royal Lane, East Legon, Accra
+                  <MapPin className="h-4 w-4 text-[var(--clay)]" /> No. 4 Royal Lane, East Legon,
+                  Accra
                 </div>
               </div>
             </Reveal>
@@ -1203,7 +1174,7 @@ function FinalCTA() {
               onSubmit={(e) => {
                 e.preventDefault();
                 const data = new FormData(e.currentTarget as HTMLFormElement);
-                const subject = encodeURIComponent("Private viewing request — Afariwaa");
+                const subject = encodeURIComponent("Private viewing request - Afariwaa");
                 const body = encodeURIComponent(
                   `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get(
                     "phone",
@@ -1225,11 +1196,11 @@ function FinalCTA() {
                 <select
                   name="interest"
                   className="border-b border-border bg-transparent py-3 font-display text-[16px] tracking-tight outline-none focus:border-[var(--clay)]"
-                  style={{ fontVariationSettings: '"opsz" 144, "wght" 400' }}
+                  style={{ fontVariationSettings: '"wght" 300' }}
                   defaultValue=""
                 >
                   <option value="" disabled>
-                    Select a residence —
+                    Select a residence -
                   </option>
                   {houses.map((h) => (
                     <option key={h.name}>{`${h.name} · ${h.type}`}</option>
@@ -1277,13 +1248,15 @@ function Field({
 }) {
   return (
     <div className="grid gap-2">
-      <label className="text-[10px] uppercase tracking-[0.28em] text-[var(--ink)]/55">{label}</label>
+      <label className="text-[10px] uppercase tracking-[0.28em] text-[var(--ink)]/55">
+        {label}
+      </label>
       {textarea ? (
         <textarea
           name={name}
           rows={3}
           className="resize-none border-b border-border bg-transparent py-3 font-display text-[16px] tracking-tight outline-none focus:border-[var(--clay)]"
-          style={{ fontVariationSettings: '"opsz" 144, "wght" 400' }}
+          style={{ fontVariationSettings: '"wght" 300' }}
         />
       ) : (
         <input
@@ -1291,7 +1264,7 @@ function Field({
           type={type}
           required={required}
           className="border-b border-border bg-transparent py-3 font-display text-[16px] tracking-tight outline-none focus:border-[var(--clay)]"
-          style={{ fontVariationSettings: '"opsz" 144, "wght" 400' }}
+          style={{ fontVariationSettings: '"wght" 300' }}
         />
       )}
     </div>
@@ -1309,23 +1282,18 @@ function Footer() {
             <div className="flex items-baseline gap-2">
               <span
                 className="font-display text-[28px] tracking-tight"
-                style={{ fontVariationSettings: '"opsz" 144, "SOFT" 60' }}
+                style={{ fontVariationSettings: '"wght" 300' }}
               >
                 Afariwaa
               </span>
-              <span
-                className="font-serif-italic text-[18px] italic text-[var(--brass)]"
-                style={{ fontFamily: "var(--font-serif-italic)" }}
-              >
-                Royal Homes
-              </span>
+              <span className="text-[18px] text-[var(--brass)]">Royal Homes</span>
             </div>
             <p className="mt-6 max-w-xs text-[14px] leading-relaxed text-[var(--ivory)]/65">
               A Ghanaian house of building. Heirloom residences across Greater Accra since 1998.
             </p>
             <form className="mt-8 flex max-w-sm items-center gap-3 border-b border-white/20 pb-3">
               <input
-                placeholder="Your email — for the quarterly dispatch"
+                placeholder="Your email - for the quarterly dispatch"
                 className="flex-1 bg-transparent text-[13px] text-[var(--ivory)] placeholder:text-[var(--ivory)]/40 outline-none"
               />
               <button className="text-[11px] uppercase tracking-[0.24em] text-[var(--brass)] hover:text-[var(--ivory)]">
@@ -1339,7 +1307,14 @@ function Footer() {
           />
           <FootCol
             title="Residences"
-            items={["2 Bedroom", "3 Bed Semi-Detached", "3 Bed Detached", "4 Bed Detached", "5 Bed Storey", "Rentals"]}
+            items={[
+              "2 Bedroom",
+              "3 Bed Semi-Detached",
+              "3 Bed Detached",
+              "4 Bed Detached",
+              "5 Bed Storey",
+              "Rentals",
+            ]}
           />
           <FootCol
             title="Office"
@@ -1367,8 +1342,12 @@ function Footer() {
             </a>
           </div>
           <div className="flex items-center gap-6">
-            <a href="#" className="story-link">Privacy</a>
-            <a href="#" className="story-link">Terms</a>
+            <a href="#" className="story-link">
+              Privacy
+            </a>
+            <a href="#" className="story-link">
+              Terms
+            </a>
           </div>
         </div>
       </div>
